@@ -53,6 +53,17 @@
 
 * { box-sizing: border-box; }
 html, body { margin: 0; background: var(--page); color: var(--ink); font: 15px/1.55 var(--font); -webkit-font-smoothing: antialiased; }
+/* Background decoration: faint line-drawn cartoon animals (cat, dog, bear, rabbit) on the canvas,
+   behind the cards. Drawn inline (no download); the colour is --gold, decoration only. */
+body { background: transparent; }
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background-color: var(--gold); opacity: 0.2;
+  --animals: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='280' height='280' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg%3E%3Ccircle cx='70' cy='72' r='30'/%3E%3Cpath d='M48 52 L44 26 L64 43 M92 52 L96 26 L76 43'/%3E%3Ccircle cx='60' cy='68' r='3' fill='black'/%3E%3Ccircle cx='80' cy='68' r='3' fill='black'/%3E%3Cpath d='M66 77 L74 77 L70 81 Z M70 81 Q66 88 61 84 M70 81 Q74 88 79 84 M56 79 L36 76 M56 83 L37 86 M84 79 L104 76 M84 83 L103 86'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='210' cy='95' r='28'/%3E%3Cellipse cx='181' cy='94' rx='9' ry='19' transform='rotate(18 181 94)'/%3E%3Cellipse cx='239' cy='94' rx='9' ry='19' transform='rotate(-18 239 94)'/%3E%3Ccircle cx='200' cy='90' r='3' fill='black'/%3E%3Ccircle cx='220' cy='90' r='3' fill='black'/%3E%3Cellipse cx='210' cy='102' rx='5' ry='4' fill='black'/%3E%3Cpath d='M210 106 Q204 113 198 109 M210 106 Q216 113 222 109'/%3E%3C/g%3E%3Cg%3E%3Ccircle cx='58' cy='188' r='10'/%3E%3Ccircle cx='102' cy='188' r='10'/%3E%3Ccircle cx='80' cy='212' r='30'/%3E%3Cellipse cx='80' cy='223' rx='12' ry='9'/%3E%3Ccircle cx='70' cy='204' r='3' fill='black'/%3E%3Ccircle cx='90' cy='204' r='3' fill='black'/%3E%3Cellipse cx='80' cy='219' rx='4' ry='3' fill='black'/%3E%3C/g%3E%3Cg%3E%3Cellipse cx='194' cy='172' rx='7' ry='22'/%3E%3Cellipse cx='216' cy='172' rx='7' ry='22'/%3E%3Ccircle cx='205' cy='217' r='24'/%3E%3Ccircle cx='197' cy='213' r='3' fill='black'/%3E%3Ccircle cx='213' cy='213' r='3' fill='black'/%3E%3Cpath d='M202 221 L208 221 L205 224 Z M205 224 Q201 230 197 227 M205 224 Q209 230 213 227'/%3E%3C/g%3E%3C/svg%3E");
+  -webkit-mask: var(--animals) 0 0 / 280px 280px repeat;
+  mask: var(--animals) 0 0 / 280px 280px repeat;
+}
+@media print { body::before { display: none; } }
 [hidden] { display: none !important; }
 a { color: var(--brand); text-underline-offset: 3px; }
 h1, h2, h3 { margin: 0 0 8px; line-height: 1.25; color: var(--ink); font-weight: 700; text-wrap: balance; }
